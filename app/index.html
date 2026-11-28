@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — The Miller Family Budget</title>
+<meta name="description" content="A working household budget for the Miller family: income, spending by category, transactions, savings goals and a monthly summary. Runs offline from its own files.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">H&amp;L</span>
+      <span class="brand-text">Hearth &amp; Ledger<small>Miller family budget</small></span>
+    </a>
+    <nav class="nav" aria-label="Budget sections">
+      <a href="#/" data-nav="dashboard">Dashboard</a>
+      <a href="#/budget" data-nav="budget">Budget plan</a>
+      <a href="#/transactions" data-nav="transactions">Transactions</a>
+      <a href="#/goals" data-nav="goals">Savings goals</a>
+      <a href="#/summary" data-nav="summary">Monthly summary</a>
+    </nav>
+    <div class="side-card">
+      <p class="side-card-label">November 2026</p>
+      <p class="side-card-value" id="side-remaining">—</p>
+      <p class="side-card-note">left after spending and this month's goal contributions</p>
+      <a class="side-card-link" href="#/transactions">Add a transaction</a>
+    </div>
+    <p class="side-foot">Every figure on this site is computed from the transactions listed here. Nothing is fetched — the site works offline.</p>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">November 2026</h1>
+        <p id="page-subtitle">The Miller household · two adults, two kids, one very loved dog</p>
+      </div>
+      <a class="btn btn-primary" href="#/transactions">+ Add transaction</a>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="footer">Hearth &amp; Ledger — a household budget kept by the Miller family. Sample figures in US dollars for November 2026.</footer>
+  </div>
+</div>
+</body>
+</html>
