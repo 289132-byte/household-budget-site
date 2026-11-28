@@ -8,6 +8,7 @@
   --ink-soft: #5d7d9c;
   --line: #d8e7f4;
   --blue: #2563eb;
+  --money: #4f46e5;
   --navy: #0f2a4a;
   --sky: #0ea5e9;
   --rose: #e05252;
@@ -26,6 +27,10 @@ body {
   font-size: 15px;
   line-height: 1.5;
 }
+
+/* Money: every monetary figure site-wide wears this one indigo-violet. */
+.money { color: var(--money); font-weight: 700; }
+.money-over { color: var(--rose); font-weight: 700; }
 
 a { color: var(--blue); text-decoration: none; font-weight: 600; }
 a:hover { text-decoration: underline; }
@@ -71,7 +76,7 @@ a:hover { text-decoration: underline; }
   padding: 16px;
 }
 .side-card-label { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #a9c6e2; }
-.side-card-value { margin: 4px 0; font-size: 30px; font-weight: 800; color: #fff; }
+.side-card-value { margin: 4px 0; font-size: 30px; font-weight: 800; color: var(--money); background: #fff; border-radius: 10px; padding: 2px 10px; display: inline-block; }
 .side-card-note { margin: 0 0 10px; font-size: 13px; color: #d7e8f7; }
 .side-card-link { color: #7dd3fc; }
 .side-foot { margin-top: auto; font-size: 12px; color: #7fa3c8; }
@@ -121,6 +126,7 @@ a:hover { text-decoration: underline; }
 .kpi.tone-border-good { border-top-color: var(--blue); }
 .kpi-label { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--ink-soft); font-weight: 700; }
 .kpi-value { margin: 5px 0 3px; font-size: 29px; font-weight: 800; letter-spacing: -0.5px; }
+.kpi-value.money { color: var(--money); }
 .kpi-note { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -130,12 +136,12 @@ a:hover { text-decoration: underline; }
 /* Charts */
 .donut-wrap { display: flex; gap: 18px; align-items: center; }
 .donut { width: 190px; height: 190px; flex: 0 0 190px; }
-.donut-value { font-size: 25px; font-weight: 800; fill: var(--ink); }
+.donut-value { font-size: 25px; font-weight: 800; fill: var(--money); }
 .donut-label { font-size: 11.5px; fill: var(--ink-soft); }
 .legend { list-style: none; margin: 0; padding: 0; flex: 1; }
 .legend li { display: flex; align-items: center; gap: 8px; padding: 4.5px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .legend li:last-child { border-bottom: 0; }
-.legend strong { margin-left: auto; }
+.legend strong { margin-left: auto; color: var(--money); }
 .legend-pct { color: var(--ink-soft); width: 38px; text-align: right; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
 .dot-big { width: 14px; height: 14px; flex-basis: 14px; }
@@ -169,7 +175,8 @@ a:hover { text-decoration: underline; }
 .recent li:last-child { border-bottom: 0; }
 .recent-note { flex: 1; font-size: 14px; line-height: 1.35; }
 .recent-note small { display: block; color: var(--ink-soft); font-size: 12px; }
-.is-income { color: var(--blue); }
+.recent strong { color: var(--money); }
+.is-income { color: var(--money); }
 
 /* Budget page */
 .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -218,7 +225,7 @@ a:hover { text-decoration: underline; }
 .tx-table td { padding: 7.5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .tx-table .num, .tx-table th.num { text-align: right; }
 .tx-date { white-space: nowrap; color: var(--ink-soft); }
-.tx-amount { text-align: right; font-weight: 700; white-space: nowrap; }
+.tx-amount { text-align: right; font-weight: 700; white-space: nowrap; color: var(--money); }
 .chip { display: inline-flex; gap: 6px; align-items: center; background: var(--paper); border: 1px solid var(--line); padding: 2.5px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 
 /* Goals */
@@ -226,8 +233,8 @@ a:hover { text-decoration: underline; }
 .goal-card h2 { margin: 2px 0 4px; font-size: 19px; }
 .goal-detail { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 12px; min-height: 41px; }
 .goal-name { font-weight: 700; font-size: 16px; margin: 0 0 4px; }
-.goal-big { font-size: 26px; font-weight: 800; margin: 0 0 10px; }
-.goal-big span { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.goal-big { font-size: 26px; font-weight: 800; margin: 0 0 10px; color: var(--money); }
+.goal-big span { font-size: 14px; font-weight: 700; color: var(--money); }
 .goal-stats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 14px 0; padding: 0; font-size: 13px; color: var(--ink-soft); }
 .goal-stats strong { display: block; font-size: 15.5px; color: var(--ink); }
 .goal-actions { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-soft); flex-wrap: wrap; }
