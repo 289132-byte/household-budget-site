@@ -27,6 +27,12 @@ on a phone, and every figure is computed from its own transaction list.
   working "+ $50 / + $100" contribution buttons.
 - **Monthly summary** — June–November cash-flow chart and table, top
   categories, savings rate, and specific notes for December.
+- **Appearance** — make the site your own: six ready-made skins (Ocean,
+  Forest, Sunset, Violet, Rose and the dark Midnight) that restyle every
+  surface, plus custom accent and money colours picked with colour
+  inputs. Changes apply to the whole site instantly and are remembered
+  in the browser (local storage), so the ledger opens in your colours
+  on every visit; a reset button returns to the skin's own palette.
 
 ## Layout
 
@@ -39,7 +45,9 @@ on a phone, and every figure is computed from its own transaction list.
   - `data.js` — categories, the November transactions, goals, history
   - `store.js` — state, totals and formatting; every page agrees by construction
   - `charts.js` — SVG donut and bar charts, progress bars
-  - `views.js` — the five pages as render functions
+  - `views.js` — the six pages as render functions
+  - `theme.js` — the skins as CSS-variable tables, custom colours and
+    their local-storage persistence
   - `main.js` — hash router and all interactions
   - `style.css` — the design, responsive down to phone widths
 - `screenshots/` — real renders of the site (see `shots.json` for the views

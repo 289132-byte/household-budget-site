@@ -4,7 +4,8 @@
 // stay in agreement with the store.
 
 import { totals, addTransaction, deleteTransaction, contributeToGoal, resetToSeed, money } from './store.js';
-import { dashboardView, budgetView, transactionsView, goalsView, summaryView } from './views.js';
+import { dashboardView, budgetView, transactionsView, goalsView, summaryView, appearanceView } from './views.js';
+import { initTheme, setSkin, setCustomColor, resetCustomColors } from './theme.js';
 
 const app = document.getElementById('app');
 const title = document.getElementById('page-title');
@@ -16,6 +17,7 @@ const ROUTES = {
   '/transactions': { nav: 'transactions', title: 'Transactions', subtitle: 'Every dollar in and out, 1–28 November 2026', view: transactionsView },
   '/goals': { nav: 'goals', title: 'Savings goals', subtitle: 'What the money left over is for', view: goalsView },
   '/summary': { nav: 'summary', title: 'Monthly summary', subtitle: 'November in full, and the five months before it', view: summaryView },
+  '/appearance': { nav: 'appearance', title: 'Appearance', subtitle: 'Skins and colours — make the ledger yours', view: appearanceView },
 };
 
 function currentRoute() {
@@ -33,6 +35,28 @@ function render() {
   app.innerHTML = route.view();
   document.getElementById('side-remaining').textContent = money(totals().remaining);
   if (currentRoute() === '/transactions') wireTransactions();
+  if (currentRoute() === '/appearance') wireAppearance();
+}
+
+// Appearance page: the two colour inputs apply live (and switch the
+// theme to Custom on top of the current skin); reset clears them back
+// to the skin's own colours. Skin cards are handled by the delegated
+// click handler below via their data-skin attribute.
+function wireAppearance() {
+  const accent = document.getElementById('accent-input');
+  const moneyInput = document.getElementById('money-input');
+  accent.addEventListener('input', () => {
+    setCustomColor('accent', accent.value);
+    document.getElementById('accent-value').textContent = accent.value;
+  });
+  moneyInput.addEventListener('input', () => {
+    setCustomColor('money', moneyInput.value);
+    document.getElementById('money-value').textContent = moneyInput.value;
+  });
+  document.getElementById('theme-reset').addEventListener('click', () => {
+    resetCustomColors();
+    render();
+  });
 }
 
 function refreshTransactionList() {
@@ -90,6 +114,10 @@ document.addEventListener('click', (event) => {
     contributeToGoal(target.getAttribute('data-goal-add'), Number(target.getAttribute('data-amount')));
     render();
   }
+  if (target.hasAttribute('data-skin')) {
+    setSkin(target.getAttribute('data-skin'));
+    render();
+  }
   if (target.hasAttribute('data-group')) {
     const group = target.getAttribute('data-group');
     document.querySelectorAll('[data-group]').forEach((chip) => chip.classList.toggle('is-active', chip === target));
@@ -100,4 +128,5 @@ document.addEventListener('click', (event) => {
 });
 
 window.addEventListener('hashchange', render);
+initTheme();
 render();

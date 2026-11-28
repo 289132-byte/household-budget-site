@@ -6,6 +6,17 @@
 <title>Hearth &amp; Ledger — The Miller Family Budget</title>
 <meta name="description" content="A working household budget for the Miller family: income, spending by category, transactions, savings goals and a monthly summary. Runs offline from its own files.">
 <link rel="stylesheet" href="style.css">
+<script>
+// Apply the saved appearance (skin + any custom colours) before first
+// paint: theme.js stores the resolved CSS variables with the choice.
+try {
+  var savedTheme = JSON.parse(window.localStorage.getItem('hearth-theme') || 'null');
+  if (savedTheme && savedTheme.vars) {
+    var rootStyle = document.documentElement.style;
+    for (var varName in savedTheme.vars) rootStyle.setProperty(varName, savedTheme.vars[varName]);
+  }
+} catch (e) { /* no saved theme: the stylesheet's Ocean defaults apply */ }
+</script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -21,6 +32,7 @@
       <a href="#/transactions" data-nav="transactions">Transactions</a>
       <a href="#/goals" data-nav="goals">Savings goals</a>
       <a href="#/summary" data-nav="summary">Monthly summary</a>
+      <a href="#/appearance" data-nav="appearance">Appearance</a>
     </nav>
     <div class="side-card">
       <p class="side-card-label">November 2026</p>

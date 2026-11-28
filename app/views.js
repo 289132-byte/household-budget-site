@@ -1,10 +1,12 @@
-// The five pages of the site as HTML strings: dashboard, budget plan,
-// transactions, savings goals and the monthly summary. Every figure comes
-// from store.js, computed from the transaction list, so pages always agree.
+// The six pages of the site as HTML strings: dashboard, budget plan,
+// transactions, savings goals, the monthly summary and appearance. Every
+// figure comes from store.js, computed from the transaction list, so
+// pages always agree.
 
 import { CATEGORIES, HISTORY, MONTH_LABEL } from './data.js';
 import { state, totals, spentByCategory, categoryById, money, moneySigned, formatDate } from './store.js';
 import { donutChart, cashFlowChart, progressBar, budgetTone } from './charts.js';
+import { SKINS, SKIN_ORDER, getTheme, isCustom, resolvedVars } from './theme.js';
 
 export function esc(text) {
   return String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -176,7 +178,7 @@ export function summaryView() {
     '</div>' +
     '<div class="grid-2">' +
       '<section class="card"><div class="card-head"><h2>Cash flow — June to November</h2></div>' + cashFlowChart(HISTORY) +
-        '<p class="legend-inline"><span class="dot" style="background:#2563eb"></span> Income <span class="dot" style="background:#0ea5e9"></span> Expenses</p>' +
+        '<p class="legend-inline"><span class="dot" style="background:var(--blue)"></span> Income <span class="dot" style="background:var(--sky)"></span> Expenses</p>' +
         '<div class="table-wrap"><table class="tx-table"><thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Kept</th></tr></thead><tbody>' + historyRows + '</tbody></table></div></section>' +
       '<section class="card"><div class="card-head"><h2>Top categories in November</h2><a href="#/budget">Budget plan</a></div>' +
         '<div class="table-wrap"><table class="tx-table"><thead><tr><th>#</th><th>Category</th><th class="num">Spent</th><th class="num">Share</th></tr></thead><tbody>' + top + '</tbody></table></div>' +
@@ -187,4 +189,40 @@ export function summaryView() {
         '<li><strong>One change:</strong> the second transit pass goes unused most weeks — switching Emma to pay-as-you-go saves about <span class="money">$30</span> a month.</li>' +
         '</ul></section>' +
     '</div>';
+}
+
+export function appearanceView() {
+  const theme = getTheme();
+  const custom = isCustom();
+  const vars = resolvedVars();
+  const cards = SKIN_ORDER.map((id) => {
+    const skin = SKINS[id];
+    const v = skin.vars;
+    const active = theme.skin === id;
+    const tag = active ? (custom ? '<span class="skin-tag">Custom base</span>' : '<span class="skin-tag">Active</span>') : '';
+    return '<button type="button" class="skin-card' + (active ? ' is-active' : '') + '" data-skin="' + id + '" aria-pressed="' + active + '">' +
+      '<span class="skin-swatches">' +
+      '<span class="skin-swatch" style="background:' + v['--paper'] + '"></span>' +
+      '<span class="skin-swatch" style="background:' + v['--navy'] + '"></span>' +
+      '<span class="skin-swatch" style="background:' + v['--blue'] + '"></span>' +
+      '<span class="skin-swatch" style="background:' + v['--money'] + '"></span>' +
+      '<span class="skin-swatch" style="background:' + v['--sky'] + '"></span>' +
+      '</span>' +
+      '<span class="skin-name">' + skin.name + tag + '</span>' +
+      '<span class="skin-blurb">' + skin.blurb + '</span></button>';
+  }).join('');
+  const modeNote = custom
+    ? 'You are using <strong>Custom</strong> colours on top of the <strong>' + SKINS[theme.skin].name + '</strong> skin. Picking any skin clears the custom colours.'
+    : 'Right now the <strong>' + SKINS[theme.skin].name + '</strong> skin is showing exactly as designed. Touch either colour below to make it your own.';
+  return '<section class="card"><div class="card-head"><h2>Skins</h2></div>' +
+    '<p class="card-note">Six ready-made palettes for the whole site — background, sidebar, charts and money figures all follow. Your pick is remembered on this device.</p>' +
+    '<div class="skin-grid">' + cards + '</div></section>' +
+    '<section class="card"><div class="card-head"><h2>Custom colours</h2></div>' +
+    '<p class="card-note">' + modeNote + '</p>' +
+    '<div class="color-tools">' +
+    '<label class="color-field">Accent colour<input type="color" id="accent-input" value="' + vars['--blue'] + '"><span class="color-value" id="accent-value">' + vars['--blue'] + '</span></label>' +
+    '<label class="color-field">Money colour<input type="color" id="money-input" value="' + vars['--money'] + '"><span class="color-value" id="money-value">' + vars['--money'] + '</span></label>' +
+    '<button type="button" class="btn" id="theme-reset">Reset to skin defaults</button>' +
+    '</div>' +
+    '<p class="card-note">Changes apply to every page the moment you pick them, and the accent drives buttons, links and chart bars while the money colour drives every figure on the site.</p></section>';
 }
