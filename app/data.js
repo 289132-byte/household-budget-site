@@ -8,18 +8,18 @@ export const MONTH_LABEL = 'November 2026';
 export const GOAL_CONTRIBUTIONS_NOVEMBER = 1500;
 
 export const CATEGORIES = [
-  { id: 'housing',   name: 'Housing',         group: 'Essentials', budget: 1700, color: '#1d6a4f' },
-  { id: 'utilities', name: 'Utilities',       group: 'Essentials', budget: 260,  color: '#2a9d8f' },
-  { id: 'groceries', name: 'Groceries',       group: 'Essentials', budget: 650,  color: '#74c69d' },
-  { id: 'transport', name: 'Transport',       group: 'Essentials', budget: 240,  color: '#40916c' },
-  { id: 'insurance', name: 'Insurance',       group: 'Essentials', budget: 220,  color: '#52796f' },
-  { id: 'dining',    name: 'Dining out',      group: 'Lifestyle',  budget: 350,  color: '#e76f51' },
-  { id: 'health',    name: 'Health',          group: 'Lifestyle',  budget: 180,  color: '#f4a261' },
-  { id: 'kids',      name: 'Kids & learning', group: 'Family',     budget: 260,  color: '#e9c46a' },
-  { id: 'fun',       name: 'Fun & leisure',   group: 'Lifestyle',  budget: 160,  color: '#bc6c25' },
-  { id: 'home',      name: 'Home & care',     group: 'Family',     budget: 140,  color: '#9b5de5' },
-  { id: 'personal',  name: 'Personal',        group: 'Lifestyle',  budget: 180,  color: '#577590' },
-  { id: 'income',    name: 'Income',          group: 'Income',     budget: 0,    color: '#14532d' },
+  { id: 'housing',   name: 'Housing',         group: 'Essentials', budget: 1700, color: '#2563eb' },
+  { id: 'utilities', name: 'Utilities',       group: 'Essentials', budget: 260,  color: '#0ea5e9' },
+  { id: 'groceries', name: 'Groceries',       group: 'Essentials', budget: 650,  color: '#38bdf8' },
+  { id: 'transport', name: 'Transport',       group: 'Essentials', budget: 240,  color: '#1e40af' },
+  { id: 'insurance', name: 'Insurance',       group: 'Essentials', budget: 220,  color: '#818cf8' },
+  { id: 'dining',    name: 'Dining out',      group: 'Lifestyle',  budget: 350,  color: '#fb923c' },
+  { id: 'health',    name: 'Health',          group: 'Lifestyle',  budget: 180,  color: '#2dd4bf' },
+  { id: 'kids',      name: 'Kids & learning', group: 'Family',     budget: 260,  color: '#93c5fd' },
+  { id: 'fun',       name: 'Fun & leisure',   group: 'Lifestyle',  budget: 160,  color: '#a78bfa' },
+  { id: 'home',      name: 'Home & care',     group: 'Family',     budget: 140,  color: '#22d3ee' },
+  { id: 'personal',  name: 'Personal',        group: 'Lifestyle',  budget: 180,  color: '#64748b' },
+  { id: 'income',    name: 'Income',          group: 'Income',     budget: 0,    color: '#1d4ed8' },
 ];
 
 export const SEED_TRANSACTIONS = [

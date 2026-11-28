@@ -171,7 +171,7 @@ export function summaryView() {
     '</div>' +
     '<div class="grid-2">' +
       '<section class="card"><div class="card-head"><h2>Cash flow — June to November</h2></div>' + cashFlowChart(HISTORY) +
-        '<p class="legend-inline"><span class="dot" style="background:#1d6a4f"></span> Income <span class="dot" style="background:#e76f51"></span> Expenses</p>' +
+        '<p class="legend-inline"><span class="dot" style="background:#2563eb"></span> Income <span class="dot" style="background:#0ea5e9"></span> Expenses</p>' +
         '<div class="table-wrap"><table class="tx-table"><thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Kept</th></tr></thead><tbody>' + historyRows + '</tbody></table></div></section>' +
       '<section class="card"><div class="card-head"><h2>Top categories in November</h2><a href="#/budget">Budget plan</a></div>' +
         '<div class="table-wrap"><table class="tx-table"><thead><tr><th>#</th><th>Category</th><th class="num">Spent</th><th class="num">Share</th></tr></thead><tbody>' + top + '</tbody></table></div>' +
